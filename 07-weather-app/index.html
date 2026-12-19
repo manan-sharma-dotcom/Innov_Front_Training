@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Search App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Weather Search</h1>
+
+      <form id="search-form" class="search-form">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Enter city (e.g., Noida, Delhi, London)"
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <div id="status" class="status" role="status"></div>
+      <section id="result" class="result hidden"></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

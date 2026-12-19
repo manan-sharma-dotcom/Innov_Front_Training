@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Catalog Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Product Catalog Explorer</h1>
+    <button id="addBtn" class="btn primary">+ Add product</button>
+  </header>
+
+  <main class="container">
+    <!-- REQ 1, 2, 3: search + category + sort -->
+    <section class="controls">
+      <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products" />
+      <select id="categorySelect" aria-label="Category">
+        <option value="">All categories</option>
+      </select>
+      <select id="sortSelect" aria-label="Sort">
+        <option value="">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating-desc">Rating: High to Low</option>
+        <option value="title-asc">Title: A to Z</option>
+      </select>
+    </section>
+
+    <!-- REQ 8: simulated API response message area -->
+    <section id="messageArea" class="message hidden" role="status"></section>
+
+    <!-- REQ 9: error banner (shown only when a request fails) -->
+    <section id="errorBox" class="error hidden" role="alert">
+      <span id="errorText"></span>
+      <button id="retryBtn" class="btn">Retry</button>
+    </section>
+
+    <!-- REQ 7: stats panel -->
+    <section id="stats" class="stats"></section>
+
+    <!-- REQ 4 + 9: product grid, loading, empty state -->
+    <div id="loader" class="loader hidden">Loading...</div>
+    <div id="emptyState" class="empty hidden">No products found. Try a different search or category.</div>
+    <section id="grid" class="grid"></section>
+
+    <!-- REQ 5: pagination -->
+    <nav class="pagination">
+      <button id="prevBtn" class="btn">Previous</button>
+      <span id="pageLabel">Page 1 of 1</span>
+      <button id="nextBtn" class="btn">Next</button>
+    </nav>
+  </main>
+
+  <!-- REQ 6: details modal (native <dialog> element) -->
+  <dialog id="detailsDialog">
+    <button class="close" data-close="detailsDialog" aria-label="Close">&times;</button>
+    <div id="detailsBody"></div>
+  </dialog>
+
+  <!-- REQ 8: add / edit form (same dialog, reused for both) -->
+  <dialog id="formDialog">
+    <button class="close" data-close="formDialog" aria-label="Close">&times;</button>
+    <h2 id="formTitle">Add product</h2>
+    <form id="productForm">
+      <label>Title
+        <input name="title" required />
+      </label>
+      <label>Price
+        <input name="price" type="number" step="0.01" min="0" required />
+      </label>
+      <label>Category
+        <select name="category" id="formCategory" required></select>
+      </label>
+      <button type="submit" class="btn primary">Save</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
