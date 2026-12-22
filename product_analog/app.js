@@ -30,7 +30,7 @@ const $ = (id) => document.getElementById(id);
 
 const searchInput    = $("searchInput");
 const categorySelect = $("categorySelect");
-const sortSelect     = $("sortSelect");
+const sortSelect     = $("sortSelect"); 
 const grid           = $("grid");
 const statsBox       = $("stats");
 const loader         = $("loader");
