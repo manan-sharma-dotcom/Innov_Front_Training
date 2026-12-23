@@ -1,5 +1,5 @@
 "use strict";
-
+console.log(document);
 /* =====================================================================
    PRODUCT CATALOG EXPLORER
    Sections:  1. Config & state   2. DOM references   3. Helpers
